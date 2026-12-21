@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CPNS Smart Learning</title>
+<meta name="claude:search" content="Platform belajar dan simulasi ujian SKD CPNS dalam bahasa Indonesia. Pengguna membaca materi TWK, TIU, TKP, bermain kuis, mengerjakan simulasi CAT 110 soal dengan penilaian, dan melihat statistik progres. Tampilan pastel lembut yang responsif; mirip aplikasi latihan tryout CAT.">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header id="top"><button id="menu" type="button" aria-label="Buka menu">☰</button><b>CPNS Smart Learning</b><span id="xpbar"></span></header>
+<div id="wrap">
+  <nav id="nav"></nav>
+  <main id="app">Memuat bank soal…</main>
+</div>
+<div id="modal" hidden></div>
+<script src="js/core.js"></script>
+<script src="js/gen-tiu.js"></script>
+<script src="js/gen-twk.js"></script>
+<script src="js/data/bank-arsip.js"></script>
+<script src="js/data/verifikasi.js"></script>
+<script src="js/data/materi-twk.js"></script>
+<script src="js/data/materi-tiu.js"></script>
+<script src="js/data/materi-tkp.js"></script>
+<script src="js/store.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/peringkat.js"></script>
+<script src="js/cat.js"></script>
+<script src="js/games.js"></script>
+<script>CPNS.mulai();</script>
+</body>
+</html>
