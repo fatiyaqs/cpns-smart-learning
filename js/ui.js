@@ -101,19 +101,20 @@
   H.pelajaran = id => {
     const m = C.materi.find(x => x.id === id);
     if (!m) return H.belajar();
-    const bagian = (j, isi) => isi ? `<section class="card"><h3>${j}</h3>${isi}</section>` : '';
+    let huruf = 0; /* tata letak seperti catatan: judul bertanda A., B., C. tanpa kartu */
+    const bagian = (j, isi) => isi ? `<h4>${String.fromCharCode(65 + huruf++)}. ${j.replace(/^[\d–]+\.\s*/, '')}</h4>${isi}` : '';
     const ul = a => a && `<ul>${a.map(x => `<li>${x}</li>`).join('')}</ul>`;
     let isi;
     if (m.k === 'TWK') isi = bagian('1. Pengertian', m.pengertian) + bagian('2. Tujuan mempelajari', m.tujuan) + bagian('3. Konsep sederhana', m.konsep) + bagian('4. Wajib dihafal', ul(m.hafal)) +
-      bagian('5. Dalam kehidupan sehari-hari', m.harian) + bagian('6. Contoh kasus', m.kasus) + bagian('7. Trik mengingat', `<div class="tip">${m.trik}</div>`) +
-      bagian('8. Kata kunci soal', m.kunci.map(x => `<span class="chip">${x}</span>`).join(' ')) + bagian('9. Kesalahan umum', ul(m.salah)) + bagian('10. Ringkasan', `<div class="tip">${m.ringkas}</div>`) + (m.ekstra ? `<details class="card"><summary>Lampiran hafalan</summary>${m.ekstra()}</details>` : '');
-    else if (m.k === 'TIU') isi = bagian('1. Konsep dasar', m.konsep) + bagian('2. Rumus', ul(m.rumus)) + bagian('3. Cara mengerjakan', m.cara) + bagian('4. Langkah penyelesaian', `<ol>${m.langkah.map(x => `<li>${x}</li>`).join('')}</ol>`) +
-      bagian('5. Trik cepat', `<div class="tip">${m.trik}</div>`) + bagian('6. Tanpa kalkulator', m.tanpaKalk) +
+      bagian('5. Dalam kehidupan sehari-hari', m.harian) + bagian('6. Contoh kasus', m.kasus) + bagian('7. Trik mengingat', `<p><b>Tips:</b> ${m.trik}</p>`) +
+      bagian('8. Kata kunci soal', m.kunci.map(x => `<span class="chip">${x}</span>`).join(' ')) + bagian('9. Kesalahan umum', ul(m.salah)) + bagian('10. Ringkasan', `<p><b>Ringkasan:</b> ${m.ringkas}</p>`) + (m.ekstra ? `<details><summary>Lampiran hafalan</summary>${m.ekstra()}</details>` : '');
+    else if (m.k === 'TIU') isi = bagian('1. Konsep dasar', m.konsep) + bagian('2. Rumus', m.rumus && m.rumus.map(x => `<div class="rumusbox">${x}</div>`).join('')) + bagian('3. Cara mengerjakan', m.cara) + bagian('4. Langkah penyelesaian', `<ol>${m.langkah.map(x => `<li>${x}</li>`).join('')}</ol>`) +
+      bagian('5. Trik cepat', `<p><b>Tips:</b> ${m.trik}</p>`) + bagian('6. Tanpa kalkulator', m.tanpaKalk) +
       bagian('7–10. Contoh mudah, sedang, sulit', [['Mudah', m.mudah], ['Sedang', m.sedang], ['Sulit', m.sulit]].map(([l, c]) => `<details><summary><b>${l}:</b> ${c[0]}</summary><p>Pembahasan: ${c[1]}</p></details>`).join('')) + bagian('11. Kesalahan yang sering', ul(m.salah));
-    else isi = bagian('1. Kompetensi yang dinilai', m.kompetensi) + bagian('2. Ciri jawaban terbaik', `<div class="tip">${m.ciri}</div>`) + bagian('3. Prinsip memilih', ul(m.prinsip)) + bagian('4. Contoh situasi', m.situasi) +
+    else isi = bagian('1. Kompetensi yang dinilai', m.kompetensi) + bagian('2. Ciri jawaban terbaik', `<p><b>Tips:</b> ${m.ciri}</p>`) + bagian('3. Prinsip memilih', ul(m.prinsip)) + bagian('4. Contoh situasi', m.situasi) +
       bagian('5–6. Analisis tiap pilihan', tabel(['Skor', 'Pilihan', 'Mengapa'], m.opsi.map(o => [`<b>${o[1]}</b>`, o[0], o[2]]))) + bagian('7. Kesalahan memilih', ul(m.salah));
     const latih = C.bank.filter(q => q.s === m.s);
-    C.tampil(`<p><a href="#/materi/${m.k}">← Materi ${m.k}</a></p><h1>${m.judul}</h1>${isi}
+    C.tampil(`<p><a href="#/materi/${m.k}">← Materi ${m.k}</a></p><h1>${m.judul}</h1><article class="catatan-m">${isi}</article>
       <section class="card"><h3>Latihan & pembahasan</h3><p>${latih.length} soal tersedia untuk subtopik ini.</p>
       <p><a class="btn utama" href="#/main/topik/${m.s}">Latihan 10 soal</a> <a class="btn" href="#/bank/${m.k}/${m.s}">Lihat di bank soal</a>
       <button id="tandaBaca">${S.d.dibaca[m.id] ? '✅ Sudah dipelajari' : 'Tandai sudah dipelajari'}</button></p></section>`);

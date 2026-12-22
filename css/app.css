@@ -128,3 +128,18 @@ th{background:color-mix(in srgb,var(--c1) 28%,var(--card))}
 .flash{background:var(--grad);color:#4a4163;border:0;box-shadow:0 6px 18px #c9b8f044}
 .badge{background:color-mix(in srgb,var(--c6) 22%,var(--card));border-color:var(--c6)}
 .cathead{background:var(--bg)}
+
+/* ===== Tata letak materi ala catatan ===== */
+.catatan-m{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 26px;margin-bottom:16px;font-size:1.04rem;line-height:1.8}
+.catatan-m h4{font-size:1.15rem;font-weight:700;margin:1.4em 0 .25em}.catatan-m h4:first-child{margin-top:0}
+.catatan-m p{margin:.3em 0}
+.catatan-m ul,.catatan-m ol:not(.garis){margin:.3em 0 .6em;padding-left:1.7em}
+.catatan-m li{margin:.25em 0;padding-left:.3em}
+.catatan-m ul li::marker{color:#c4c1cf;font-size:1.15em}
+.catatan-m ol:not(.garis) li::marker{color:var(--muted)}
+.catatan-m table{margin:.7em 0;border:1px solid var(--line)}
+.catatan-m th{background:transparent;font-weight:700}
+.catatan-m th,.catatan-m td{border:1px solid var(--line);padding:9px 12px}
+.catatan-m .rumusbox{background:color-mix(in srgb,var(--text) 4%,var(--card));border:1px solid var(--line);border-radius:6px;padding:18px 16px;margin:.7em 0;text-align:center;font-family:"Cambria Math",Cambria,Georgia,serif;font-size:1.12rem}
+.catatan-m .chip{background:color-mix(in srgb,var(--text) 6%,var(--card));font-weight:500;margin:2px 0}
+.catatan-m details{margin:.5em 0}
