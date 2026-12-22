@@ -3,7 +3,7 @@
 **Cara membuka:** klik dua kali `index.html` (Chrome atau Edge). Tidak perlu internet.
 
 ## Isi
-- 29 materi (TWK, TIU, TKP), flashcard, 6 mode game.
+- 39 materi (TWK, TIU, TKP), flashcard, 6 mode game.
 - 30 simulasi CAT + 3 final exam: 110 soal, 100 menit, penilaian sesuai KepmenPANRB 674/2026.
 - Evaluasi otomatis tiap 3 simulasi, dashboard, riwayat, cadangan data.
 

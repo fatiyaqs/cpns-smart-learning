@@ -1,7 +1,7 @@
 /* Uji bank soal, perakitan 33 paket, dan penilaian. Jalankan: node tools/test.js */
 const path = require('path');
 const j = p => path.join(__dirname, '..', 'js', p);
-['core.js', 'gen-tiu.js', 'gen-twk.js', 'data/bank-arsip.js', 'data/verifikasi.js', 'data/materi-twk.js', 'data/materi-tiu.js', 'data/materi-tkp.js'].forEach(f => require(j(f)));
+['core.js', 'gen-tiu.js', 'gen-twk.js', 'data/bank-arsip.js', 'data/verifikasi.js', 'data/materi-twk.js', 'data/materi-tiu.js', 'data/materi-tkp.js', 'data/materi-tambahan.js'].forEach(f => require(j(f)));
 const C = globalThis.CPNS;
 let gagal = 0;
 const cek = (ok, pesan) => { if (!ok) { gagal++; console.log('GAGAL:', pesan); } };
