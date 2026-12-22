@@ -42,14 +42,25 @@ function blokOpsi(L) {
 }
 
 function soalDariBlok(L, blok) {
-  let batas = 0;
+  let batas = 0, prev = 0;
   return blok.map(b => {
-    let n = null, s = null;
+    let n = null, s = null, cocok = null;
     for (let i = b.mulai - 1; i >= Math.max(batas, b.mulai - 30); i--) {
       const m = L[i].match(QNUM);
-      if (m && +m[1] >= 1 && +m[1] <= 110) { n = +m[1]; s = i; break; }
+      if (m && +m[1] >= 1 && +m[1] <= 110) {
+        if (n == null) { n = +m[1]; s = i; }
+        /* daftar pernyataan "1) ... 6)" di dalam soal juga cocok dengan pola nomor soal. Bila ada baris bernomor
+           sama dengan nomor soal yang diharapkan (nomor sebelumnya + 1), pakai yang paling awal sebagai kepala soal. */
+        if (+m[1] === prev + 1) cocok = { n: +m[1], s: i };
+      }
     }
-    batas = b.akhir;
+    if (cocok) {
+      /* hanya bila di antara kepala soal dan opsi memang ada daftar bernomor 1, 2, ..., k */
+      const urut = [];
+      for (let i = cocok.s + 1; i < b.mulai; i++) { const m = L[i].match(QNUM); if (m) urut.push(+m[1]); }
+      if (urut.length >= 2 && urut.every((v, i) => v === i + 1)) { n = cocok.n; s = cocok.s; }
+    }
+    batas = b.akhir; if (n != null) prev = n;
     if (n == null) return null;
     const kepala = L[s].replace(QNUM, '');
     return Object.assign(b, { n, s, teks: bersih([kepala, ...L.slice(s + 1, b.mulai)].join(' ')) });
@@ -292,7 +303,7 @@ const out = bersihList.map(q => {
   const s = topik(q.k, q.teks, q.o);
   num[q.k] = (num[q.k] || 0) + 1;
   const e = q.e && q.e.length > 25 ? q.e : (q.k === 'TKP' ? 'Sumber hanya memberi bobot skor. Pilihan berbobot 5 adalah respons yang paling solutif, taat aturan, dan proaktif sesuai kompetensi yang diukur.' : 'Kunci diambil dari file sumber; uraiannya tidak dapat dipasangkan dengan andal, jadi periksa konsepnya di menu Materi.');
-  const r = { id: `${q.k}-A-${String(num[q.k]).padStart(4, '0')}`, k: q.k, s, d: q.teks.length > 420 ? 3 : q.teks.length > 220 ? 2 : 1, q: q.teks.replace(/</g, '&lt;'), o: q.o.map(o => o.replace(/\s*\(\s*skor\s*\d\s*\)\s*\.?/ig, '').replace(/</g, '&lt;').trim()), e: e.replace(/</g, '&lt;'), src: q.src, v: 'sumber' };
+  const r = { id: `${q.k}-A-${String(num[q.k]).padStart(4, '0')}`, k: q.k, s, d: q.teks.length > 420 ? 3 : q.teks.length > 220 ? 2 : 1, q: q.teks.replace(/</g, '&lt;').replace(/\s(?=\d\)\s)/g, '\n'), o: q.o.map(o => o.replace(/\s*\(\s*skor\s*\d\s*\)\s*\.?/ig, '').replace(/</g, '&lt;').trim()), e: e.replace(/</g, '&lt;'), src: q.src, v: 'sumber' };
   if (q.scores) r.scores = q.scores; else r.a = q.a;
   return r;
 });

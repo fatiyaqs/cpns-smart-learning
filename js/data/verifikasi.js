@@ -1,47 +1,51 @@
 /* Hasil tinjauan kunci soal impor oleh asisten AI (bukan ahli), 20 Desember 2026.
  * Kunci sumber TIDAK diubah. Dibuat bersama bank-arsip.js; bila impor diulang, id bergeser dan daftar ini harus dicocokkan lagi. */
 CPNS.TINJAUAN = {
- "TWK-A-0385": [
+ "TWK-A-0391": [
   "salah",
   "Jawaban yang ditandai sumber adalah pekerjaan profesi, bukan bela negara secara fisik; opsinya tidak memuat jawaban yang tegas."
  ],
- "TWK-A-0711": [
+ "TWK-A-0717": [
   "salah",
   "Kasusnya penolakan gratifikasi, sedangkan kunci sumber menyebut kejujuran menyusun laporan pertanggungjawaban yang tidak ada dalam cerita."
  ],
- "TWK-A-0481": [
+ "TWK-A-0385": [
+  "ragu",
+  "Butir 2 (cinta tanah air) juga ciri nasionalisme, tetapi jawaban \"2, 4 dan 5\" tidak tersedia; kunci ditentukan dengan eliminasi butir 3."
+ ],
+ "TWK-A-0487": [
   "ragu",
   "Asas \"kepentingan yang sama\" dan \"solidaritas\" sama-sama bisa dibela. Cek modul Wawasan Nusantara."
  ],
- "TWK-A-0340": [
+ "TWK-A-0344": [
   "ragu",
   "Batas antara nasionalisme dan chauvinisme pada kasus ini bergantung pada bagian cerita yang ditafsirkan."
  ],
- "TWK-A-0341": [
+ "TWK-A-0345": [
   "ragu",
   "Melaporkan KKN juga dapat dipandang sebagai wujud nasionalisme."
  ],
- "TWK-A-0342": [
+ "TWK-A-0346": [
   "ragu",
   "Melestarikan budaya juga lazim disebut wujud cinta tanah air; soal KECUALI ini lemah."
  ],
- "TWK-A-0406": [
+ "TWK-A-0412": [
   "ragu",
   "Opsi kunci memuat fakta sejarah yang keliru (G30S/PKI bukan pertempuran di Aceh)."
  ],
- "TWK-A-0421": [
+ "TWK-A-0427": [
   "ragu",
   "Susunan nomor surat mengikuti tata naskah dinas masing-masing instansi."
  ],
- "TWK-A-0347": [
+ "TWK-A-0351": [
   "ragu",
   "Angka \"4\" pada judul hilang di opsi."
  ],
- "TWK-A-0688": [
+ "TWK-A-0694": [
   "ragu",
   "Cetak miring tidak terbawa dari PDF sehingga soal tidak bisa dinilai."
  ],
- "TWK-A-0429": [
+ "TWK-A-0435": [
   "ragu",
   "Status \"namun demikian\" sebagai frasa tidak baku masih diperdebatkan."
  ],

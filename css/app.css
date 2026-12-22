@@ -143,3 +143,5 @@ th{background:color-mix(in srgb,var(--c1) 28%,var(--card))}
 .catatan-m .rumusbox{background:color-mix(in srgb,var(--text) 4%,var(--card));border:1px solid var(--line);border-radius:6px;padding:18px 16px;margin:.7em 0;text-align:center;font-family:"Cambria Math",Cambria,Georgia,serif;font-size:1.12rem}
 .catatan-m .chip{background:color-mix(in srgb,var(--text) 6%,var(--card));font-weight:500;margin:2px 0}
 .catatan-m details{margin:.5em 0}
+
+.tanya{white-space:pre-line}
